@@ -1,14 +1,15 @@
+import { useState } from "react";
+import taskListData from "../data/kanban.json";
 import TaskCard from "./TaskCard";
 /**
- * Renders a list of task cards from tasklist received from App.jsx
- * @param {Object} props - our props (tasklist).
- * @param {Array<Object>} props.tasklist - gets an array of tasks from JSON
+ * Renders a list of task cards from taskListData received from JSON
  * @returns {JSX.Element} TaskCards with their ids and the tasks themselves
  */
-export default function TaskList({ tasklist }) {
+export default function TaskList() {
+  const [tasks, setTasks] = useState(taskListData);
   return (
     <div className="taskList">
-      {tasklist.map((task) => (
+      {tasks.map((task) => (
         // going through all tasks from a tasklist to create task cards with ids
         <TaskCard key={task.id} task={task} />
       ))}
