@@ -5,7 +5,9 @@ function App() {
   return (
     <>
       <h1>Hello </h1>
-      <Taskcard taskcard={kanbanData[0]} />
+      {kanbanData.map((taskcard) => (
+        <Taskcard key={taskcard.id} taskcard={taskcard} />
+      ))}
     </>
   );
 }
