@@ -1,11 +1,9 @@
 import "./App.css";
-import Taskcard from "./components/Taskcard.jsx";
-import kanbanData from "./data/kanban.json";
+import TaskList from "./components/TaskList";
 function App() {
   return (
     <>
-      <h1>Hello </h1>
-      <Taskcard taskcard={kanbanData[0]} />
+      <TaskList />
     </>
   );
 }
