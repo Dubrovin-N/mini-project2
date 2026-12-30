@@ -4,8 +4,8 @@
  * @param {Object} props.task - a separate task
  * @returns {JSX.Element} a single TaskCard
  */
-export default function TaskCard({ task }) {
-  const { title, description, assignee, dueDate, priority } = task;
+export default function TaskCard({ task, toDelete }) {
+  const { title, description, assignee, dueDate, priority, status } = task;
   return (
     <div className="taskCard">
       <h2>{title}</h2>
@@ -13,6 +13,10 @@ export default function TaskCard({ task }) {
       <h3>{assignee}</h3>
       <h3>{dueDate}</h3>
       <h3>{priority}</h3>
+      <h3>{status === "Done" ? "✔️" : "❌"}</h3>
+      <button type="button" onClick={() => toDelete(task.id)}>
+        Delete
+      </button>
     </div>
   );
 }

@@ -7,11 +7,22 @@ import TaskCard from "./TaskCard";
  */
 export default function TaskList() {
   const [tasks, setTasks] = useState(taskListData);
+
+  /**
+   * function to delete a task
+   * @author jordiangrill
+   * @param {string} idToDelete - the card's id that we want to delete
+   * @returns {void}
+   */
+  const toDelete = (idToDelete) =>
+    setTasks((currentList) =>
+      currentList.filter((task) => task.id !== idToDelete),
+    );
   return (
     <div className="taskList">
       {tasks.map((task) => (
         // going through all tasks from a tasklist to create task cards with ids
-        <TaskCard key={task.id} task={task} />
+        <TaskCard key={task.id} task={task} toDelete={toDelete} />
       ))}
     </div>
   );
